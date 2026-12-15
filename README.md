@@ -110,8 +110,11 @@ GDI-Based-Divide-by-2-3-Frequency-Prescaler/
 
 The current work covers transistor-level circuit design and simulation. Physical layout, DRC/LVS verification, parasitic extraction and post-layout simulation have not been completed.
 
-## Tools and Technology
+## Tools
 
 - Cadence Virtuoso
-- Spectre Simulator
-- 180 nm CMOS Technology
+
+## Technology
+
+- 180 nm CMOS
+- Supply voltage: 1.8 V
