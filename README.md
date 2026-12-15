@@ -1,68 +1,117 @@
 # GDI-Based Divide-by-2/3 Frequency Prescaler
 
-A transistor-level design and transient simulation of a **GDI-based divide-by-2/3 frequency prescaler** using Cadence Virtuoso and 180 nm CMOS technology.
+A transistor-level implementation of a dual-output frequency prescaler using **Gate Diffusion Input (GDI) logic** in 180 nm CMOS technology.
 
-## Project Overview
+## Overview
 
-The prescaler generates two frequency-divided outputs from a common 100 MHz input clock:
+This project implements divide-by-2 and divide-by-3 frequency dividers using GDI-based logic. Both outputs are generated from a common 100 MHz input clock.
 
-- **DIV2:** 50 MHz output with 50% duty cycle.
-- **DIV3:** Approximately 33.3 MHz output with 33.3% duty cycle.
+- **Technology:** 180 nm CMOS
+- **Supply voltage:** 1.8 V
+- **Input clock:** 100 MHz
+- **Design tool:** Cadence Virtuoso
 
-The design uses Gate Diffusion Input (GDI) logic to implement the basic logic gates, multiplexers, and master–slave D flip-flops.
+## Key Features
 
-## Technology and Simulation Parameters
+- GDI-based logic implementation.
+- Positive-edge-triggered master–slave D flip-flop.
+- Simultaneous DIV2 and DIV3 outputs.
+- Transistor-level schematic design and transient simulation.
 
-| Parameter | Value |
-|---|---|
-| Technology | 180 nm CMOS |
-| Supply voltage | 1.8 V |
-| Input clock | 100 MHz |
-| Simulation tool | Cadence Virtuoso |
-| Logic style | Gate Diffusion Input (GDI) |
+## Design Architecture
 
-## Circuit Architecture
+The prescaler consists of three GDI D flip-flops, one GDI AND gate and one GDI inverter.
 
-The prescaler consists of:
+| Component | Quantity | Transistors |
+|---|---:|---:|
+| GDI D flip-flop | 3 | 42 |
+| GDI AND gate | 1 | 2 |
+| GDI inverter | 1 | 2 |
+| **Total** | **5** | **46** |
 
-- Three GDI-based D flip-flops.
-- One GDI AND gate.
-- One GDI inverter.
-
-The GDI D flip-flop is a positive-edge-triggered master–slave design implemented using two GDI multiplexers and five GDI inverters.
-
-**Total transistor count: 46**
+Each D flip-flop uses two GDI multiplexers and five GDI inverters, giving a total of 14 transistors.
 
 ## Simulation Results
 
-| Metric | DIV2 | DIV3 |
+| Parameter | DIV2 | DIV3 |
 |---|---:|---:|
+| Input frequency | 100 MHz | 100 MHz |
 | Output frequency | 50 MHz | 33.3 MHz |
+| Output period | 20 ns | 30 ns |
 | Duty cycle | 50% | 33.3% |
-| Average propagation delay | 518.65 ps | 459.45 ps |
+| Average clock-to-output delay | 518.65 ps | 459.45 ps |
 
 **Average power consumption:** 73.27 µW
 
-The delays are based on clock-to-output transition measurements from transient simulations.
+## Project Structure
 
-## Repository Structure
+```text
+GDI-Based-Divide-by-2-3-Frequency-Prescaler/
+│
+├── README.md
+│
+├── docs/
+│   ├── architecture-and-working.md
+│   ├── performance-analysis.md
+│   └── source-and-verification-notes.md
+│
+└── images/
+    ├── gdi_and_gate.png
+    ├── gdi_dff_schematic.png
+    ├── gdi_dff_waveform.png
+    ├── gdi_div2_div3_waveforms.png
+    ├── gdi_mux.png
+    ├── gdi_not_gate.png
+    ├── gdi_prescaler_schematic.png
+    └── gdi_prescaler_symbol.png
+```
 
-- `docs/` – Circuit architecture, working principle and performance analysis.
-- `images/` – Cadence schematics and simulation waveforms.
-- `resume/` – Resume-ready project description.
+## Design Images
 
-## Tools Used
+### 1. GDI Logic Gates
+
+**GDI AND Gate**
+
+![GDI AND Gate](images/gdi_and_gate.png)
+
+**GDI Inverter**
+
+![GDI Inverter](images/gdi_not_gate.png)
+
+**GDI Multiplexer**
+
+![GDI MUX](images/gdi_mux.png)
+
+### 2. GDI D Flip-Flop
+
+**D Flip-Flop Schematic**
+
+![D Flip-Flop Schematic](images/gdi_dff_schematic.png)
+
+**D Flip-Flop Simulation Waveform**
+
+![D Flip-Flop Waveform](images/gdi_dff_waveform.png)
+
+### 3. Frequency Prescaler
+
+**Prescaler Schematic**
+
+![Prescaler Schematic](images/gdi_prescaler_schematic.png)
+
+**Prescaler Symbol**
+
+![Prescaler Symbol](images/gdi_prescaler_symbol.png)
+
+**DIV2 and DIV3 Simulation Waveforms**
+
+![DIV2 and DIV3 Waveforms](images/gdi_div2_div3_waveforms.png)
+
+## Scope and Limitations
+
+The current work covers transistor-level circuit design and simulation. Physical layout, DRC/LVS verification, parasitic extraction and post-layout simulation have not been completed.
+
+## Tools and Technology
 
 - Cadence Virtuoso
 - Spectre Simulator
-- 180 nm CMOS technology
-
-## Scope and Future Work
-
-This repository documents the GDI implementation and its transient simulation results. Physical layout, DRC/LVS verification, parasitic extraction and post-layout simulation are not included in the completed work.
-
-## Author
-
-**Md Sadique Aman**
-
-Electronics and Communication Engineering
+- 180 nm CMOS Technology
